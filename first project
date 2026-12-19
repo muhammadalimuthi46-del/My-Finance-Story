@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Finance Story — Catatan Keuangan</title>
+<style>
+/* ===== MY FINANCE STORY - SAGE GREEN & WARM CREAM THEME ===== */
+:root {
+  --navy: #52745d;
+  --navy2: #385b43;
+  --blue: #a9c5a5;
+  --blue2: #e6efe1;
+  --cream: #f8f5e9;
+  --paper: #fffdf6;
+  --ink: #354638;
+  --muted: #829080;
+  --green: #83b58e;
+  --coral: #e9a095;
+  --gold: #e9c77e;
+  --line: #e6e9dc;
+  --shadow: 0 12px 30px rgba(65, 94, 67, .09);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #e8f0e3, #f8f5e9 55%, #f3eadb);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.app {
+  display: grid;
+  grid-template-columns: 225px 1fr;
+  min-height: 100vh;
+  max-width: 1600px;
+  margin: auto;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  background: linear-gradient(180deg, #78977b, #385b43);
+  color: white;
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 5px 0 25px rgba(56, 91, 67, .12);
+}
+
+.brand {
+  text-align: center;
+  padding: 4px 0 12px;
+}
+
+.brand-mark {
+  font-size: 37px;
+  display: block;
+  filter: drop-shadow(0 5px 5px rgba(30, 60, 40, .2));
+}
+
+.brand h1 {
+  font-size: 21px;
+  line-height: 1.05;
+  margin: 8px 0 0;
+  letter-spacing: .2px;
+}
+
+.nav {
+  display: grid;
+  gap: 8px;
+}
+
+.nav button {
+  border: 0;
+  background: transparent;
+  color: #edf4ff;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 18px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  transition: .2s;
+}
+
+.nav button span {
+  font-size: 20px;
+  width: 25px;
+  text-align: center;
+}
+
+.nav button:hover,
+.nav button.active {
+  background: #ffffff35;
+  box-shadow: inset 0 0 0 1px #ffffff22;
+}
+
+.side-note {
+  margin-top: auto;
+  text-align: center;
+  font-style: italic;
+  line-height: 1.6;
+  color: #e6f2e4;
+  padding: 18px 7px;
+  position: relative;
+  z-index: 1;
+}
+
+.side-deco {
+  position: absolute;
+  bottom: -25px;
+  left: -20px;
+  font-size: 90px;
+  opacity: .13;
+  pointer-events: none;
+}
+
+/* ===== MAIN CONTENT ===== */
+main {
+  padding: 28px clamp(18px, 3vw, 42px) 42px;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.greeting h2 {
+  font-size: clamp(23px, 3vw, 34px);
+  margin: 0 0 5px;
+  color: #456b50;
+}
+
+.greeting p {
+  margin: 0;
+  color: #617165;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.db-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: var(--paper);
+  border: 1px solid #d3dfcd;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(56, 91, 67, .07);
+}
+
+.db-badge.cloud {
+  background: #dff3e8;
+  border-color: #a9d6be;
+  color: #2c6e51;
+}
+
+.db-badge.warn {
+  background: #fff3dc;
+  border-color: #ebd09e;
+  color: #825b1d;
+}
+
+.storage-alert {
+  display: none;
+  background: #fff4df;
+  border: 1px solid #ead1a2;
+  color: #6f4e18;
+  border-radius: 18px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.storage-alert.show {
+  display: flex;
+}
+
+.circle-btn,
+.avatar {
+  border: 1px solid #d3dfcd;
+  background: #fff;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  box-shadow: 0 4px 12px rgba(56, 91, 67, .08);
+  transition: .2s;
+}
+
+.circle-btn:hover {
+  background: var(--blue2);
+}
+
+.avatar {
+  background: #e6efe1;
+  font-size: 22px;
+}
+
+/* ===== HERO & CARDS ===== */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(230px, .8fr);
+  gap: 16px;
+  margin-bottom: 17px;
+}
+
+.balance-card {
+  background: linear-gradient(120deg, #dcebd8, #f7f8ed);
+  border: 1px solid #cbdcc5;
+  border-radius: 30px;
+  padding: 23px 25px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(83, 119, 82, .12);
+  min-height: 205px;
+}
+
+.balance-card:after {
+  content: "☁️  ✦  ☁️";
+  position: absolute;
+  right: 14px;
+  bottom: 5px;
+  font-size: 28px;
+  opacity: .65;
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-size: 14px;
+  color: #516958;
+  font-weight: 700;
+}
+
+.balance {
+  font-size: clamp(29px, 4vw, 43px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 9px 0;
+  color: #385b43;
+}
+
+.balance.is-negative {
+  color: #c2554f;
+}
+
+.balance-foot {
+  color: #397c68;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.balance-art {
+  position: absolute;
+  right: 26px;
+  top: 18px;
+  font-size: 67px;
+  opacity: .85;
+  filter: drop-shadow(0 5px 5px rgba(60, 80, 40, .15));
+  pointer-events: none;
+}
+
+.mini-stats {
+  display: flex;
+  gap: 12px;
+  margin-top: 17px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background: #fffdf6;
+  border: 1px solid #e6e9dc;
+  border-radius: 25px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex: 1;
+  min-width: 170px;
+  box-shadow: 0 9px 25px rgba(75, 100, 70, .08);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.stat:hover,
+.panel:hover,
+.goal-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 28px rgba(75, 100, 70, .13);
+}
+
+.stat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+.income .stat-icon {
+  background: #dff3e8;
+  color: #398767;
+}
+
+.expense .stat-icon {
+  background: #ffe4e0;
+  color: #d96e67;
+}
+
+.stat small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.stat strong {
+  font-size: 16px;
+}
+
+.tip {
+  background: linear-gradient(140deg, #f7edcf, #fffaf0);
+  border: 1px solid #eadbb3;
+  border-radius: 25px;
+  padding: 20px;
+  box-shadow: 0 9px 25px rgba(75, 100, 70, .08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 175px;
+}
+
+.tip .bulb {
+  font-size: 31px;
+  filter: drop-shadow(0 3px 3px rgba(180, 140, 40, .15));
+}
+
+.tip h3 {
+  margin: 7px 0;
+  font-size: 18px;
+  color: #65583b;
+}
+
+.tip p {
+  margin: 0;
+  line-height: 1.5;
+  color: #695b4a;
+  font-size: 14px;
+  max-width: 230px;
+}
+
+.tip:after {
+  content: "🌱";
+  position: absolute;
+  right: 13px;
+  bottom: 2px;
+  font-size: 54px;
+  opacity: .8;
+  pointer-events: none;
+}
+
+/* ===== GRID & PANELS ===== */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+
+.panel {
+  background: rgba(255, 253, 246, .96);
+  border: 1px solid #e6e9dc;
+  border-radius: 25px;
+  padding: 20px;
+  box-shadow: 0 9px 25px rgba(75, 100, 70, .08);
+  min-width: 0;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.panel-head h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #456b50;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.panel-head h3 span {
+  font-size: 21px;
+}
+
+select,
+.field input,
+.field select {
+  border: 1px solid #d3dfcd;
+  border-radius: 12px;
+  padding: 9px 11px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+select:focus {
+  border-color: #78977b;
+  box-shadow: 0 0 0 3px rgba(120, 151, 123, .16);
+}
+
+.chart-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 190px;
+}
+
+.donut {
+  width: 154px;
+  height: 154px;
+  border-radius: 50%;
+  background: #e8edf4;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.donut:after {
+  content: "";
+  position: absolute;
+  inset: 31px;
+  background: #fffdf6;
+  border-radius: 50%;
+}
+
+.donut-label {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 0 12px;
+}
+
+.legend {
+  display: grid;
+  gap: 13px;
+  flex: 1;
+  font-size: 13px;
+}
+
+.legend div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.legend b { font-weight: 700; }
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+.goal-card {
+  background: linear-gradient(130deg, #e7efe1, #fffdf6);
+  border: 1px solid #d8e4d2;
+  border-radius: 23px;
+  padding: 15px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 190px;
+  transition: .25s ease;
+}
+
+.goal-art {
+  font-size: 57px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 5px 15px rgba(70, 100, 70, .07);
+}
+
+.goal-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.goal-info h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.goal-info p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.progress {
+  height: 12px;
+  background: #e5e9dc;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #83b58e, #b1c99a);
+  border-radius: 30px;
+  transition: width .4s ease;
+}
+
+.goal-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #47634d;
+}
+
+/* ===== TRANSACTIONS & QUOTE ===== */
+.transactions { grid-column: 1; }
+.transaction-list { display: grid; gap: 0; }
+
+.transaction {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-top: 1px solid #edf0e8;
+}
+
+.transaction:first-child { border-top: 0; }
+
+.tx-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 16px;
+  background: #e6efe1;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.tx-detail {
+  flex: 1;
+  min-width: 0;
+}
+
+.tx-detail strong {
+  display: block;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tx-detail small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tx-amount {
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.negative { color: #e36f6c; }
+.positive { color: #399477; }
+
+.quote {
+  grid-column: 2;
+  background: linear-gradient(120deg, #f3e9d3, #fff8eb);
+  border: 1px solid #eadfc4;
+  border-radius: 25px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 10px;
+  min-height: 190px;
+  overflow: hidden;
+  box-shadow: 0 9px 25px rgba(75, 100, 70, .08);
+  position: relative;
+}
+
+.quote-art {
+  font-size: 70px;
+  filter: drop-shadow(0 5px 5px rgba(100, 80, 40, .12));
+}
+
+.quote p {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #52745d;
+  max-width: 250px;
+  text-align: center;
+  margin: 0;
+}
+
+/* ===== BUTTONS, FORMS & PAGES ===== */
+.primary {
+  background: #52745d;
+  color: white;
+  border: 0;
+  border-radius: 15px;
+  padding: 10px 15px;
+  font-weight: 700;
+  box-shadow: 0 5px 13px rgba(56, 91, 67, .18);
+  transition: .2s;
+}
+
+.primary:hover { background: #385b43; }
+.primary:disabled { opacity: .6; cursor: not-allowed; }
+
+.soft-btn {
+  border: 1px solid #d3dfcd;
+  background: #fff;
+  color: #52745d;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.soft-btn:hover { background: #f2f7ef; }
+
+.danger-btn {
+  border: 1px solid #ecc6c1;
+  background: #fff7f6;
+  color: #b84a45;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.danger-btn:hover { background: #ffe8e5; }
+
+.page { display: none; }
+.page.active { display: block; animation: storyAppear .35s ease; }
+
+@keyframes storyAppear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-size: 25px;
+  color: #456b50;
+  margin: 5px 0 5px;
+}
+
+.section-sub {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  color: #596b5c;
+  font-weight: 700;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 12px;
+}
+
+.field.full { grid-column: 1 / -1; }
+
+.form-actions {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.summary-box {
+  background: #eff6eb;
+  border: 1px solid #dbe6d6;
+  border-radius: 17px;
+  padding: 16px;
+}
+
+.summary-box small { color: var(--muted); }
+.summary-box strong { display: block; margin-top: 7px; font-size: 19px; }
+
+.settings-stack {
+  display: grid;
+  gap: 17px;
+}
+
+.settings-note {
+  line-height: 1.7;
+  color: #5c6c5e;
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.status-item {
+  background: #f4f7f1;
+  border: 1px solid #dde6d8;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.status-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.status-item strong {
+  font-size: 14px;
+  color: #354638;
+}
+
+.code-hint {
+  background: #f3f6ef;
+  border: 1px dashed #bfd0b8;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #3f5544;
+  margin-top: 14px;
+}
+
+.sql-block {
+  display: block;
+  background: #27382b;
+  color: #e9f4e6;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+  margin: 10px 0;
+}
+
+/* ===== TOAST & MODAL ===== */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #385b43;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s;
+  z-index: 30;
+  font-size: 14px;
+  max-width: 92vw;
+  text-align: center;
+}
+
+.toast.show { opacity: 1; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 48, 34, .45);
+  display: none;
+  place-items: center;
+  padding: 18px;
+  z-index: 20;
+}
+
+.modal-backdrop.show { display: grid; }
+
+.modal {
+  background: #fffdf6;
+  border-radius: 23px;
+  padding: 22px;
+  width: min(440px, 100%);
+  box-shadow: 0 20px 60px rgba(20, 40, 25, .28);
+}
+
+.modal h3 {
+  margin: 0 0 16px;
+  color: #52745d;
+}
+
+.confirm-text {
+  margin: 0 0 18px;
+  color: #546657;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .app { grid-template-columns: 75px 1fr; }
+  .sidebar { padding: 20px 9px; }
+  .brand h1 { font-size: 0; }
+  .brand-mark { font-size: 30px; }
+  .nav button { justify-content: center; padding: 13px 5px; font-size: 0; }
+  .nav button span { font-size: 21px; }
+  .side-note { font-size: 0; }
+  .side-note:after { content: "✦"; font-size: 25px; }
+  .hero { grid-template-columns: 1fr; }
+  .tip { min-height: 125px; }
+  .content-grid { grid-template-columns: 1fr; }
+  .quote { grid-column: 1; }
+  .transactions { grid-column: 1; }
+}
+
+@media (max-width: 560px) {
+  main { padding: 20px 13px 30px; }
+  .topbar { align-items: flex-start; }
+  .greeting h2 { font-size: 23px; }
+  .top-actions { gap: 6px; }
+  .balance-card { padding: 19px; min-height: 185px; }
+  .balance-art { font-size: 48px; right: 15px; }
+  .balance { font-size: 32px; }
+  .mini-stats { gap: 8px; }
+  .stat { min-width: 140px; padding: 10px; }
+  .stat strong { font-size: 14px; }
+  .panel, .quote, .tip { padding: 16px; border-radius: 22px; }
+  .chart-wrap { gap: 13px; }
+  .donut { width: 125px; height: 125px; }
+  .donut:after { inset: 26px; }
+  .legend { font-size: 12px; }
+  .goal-card { padding: 12px; }
+  .goal-art { font-size: 43px; }
+  .summary-cards { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .quote p { font-size: 17px; }
+  .quote-art { font-size: 53px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar Navigasi -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">📖💰</span>
+      <h1>My Finance<br>Story</h1>
+    </div>
+    <nav class="nav">
+      <button class="active" data-page="home"><span>⌂</span>Beranda</button>
+      <button data-page="records"><span>▤</span>Catatan</button>
+      <button data-page="goals"><span>◎</span>Target</button>
+      <button data-page="reports"><span>▥</span>Laporan</button>
+      <button data-page="settings"><span>⚙</span>Pengaturan</button>
+    </nav>
+    <div class="side-note">Kelola hari ini,<br>untuk masa depan<br>yang lebih baik ✨</div>
+    <div class="side-deco">☁️</div>
+  </aside>
+
+  <!-- Area Utama -->
+  <main>
+    <header class="topbar">
+      <div class="greeting">
+        <h2>Assalamu’alaikum!</h2>
+        <p>Selamat datang kembali, <strong id="userName">Teman</strong> 👋</p>
+      </div>
+      <div class="top-actions">
+        <span class="db-badge" id="dbStatus" title="Status penyimpanan database">💾 Memuat DB...</span>
+        <button class="circle-btn" id="refreshBtn" title="Muat Ulang Data">↻</button>
+        <div class="avatar">🙂</div>
+      </div>
+    </header>
+
+    <div class="storage-alert" id="storageAlert">
+      <span id="storageAlertText">⚠️ Browser membatasi penyimpanan lokal (umum terjadi di embed iframe). Hubungkan Cloud DB (Supabase) atau unduh backup sebelum menutup tab.</span>
+      <button class="soft-btn" id="alertGoSettings">Atur Penyimpanan</button>
+    </div>
+
+    <!-- HALAMAN BERANDA -->
+    <section class="page active" id="home">
+      <div class="hero">
+        <div>
+          <div class="balance-card">
+            <div class="eyebrow">Saldo Saat Ini ◉</div>
+            <div class="balance" id="balance">Rp 0</div>
+            <div class="balance-foot" id="balanceNote">✨ Mulai catat perjalanan keuanganmu</div>
+            <div class="balance-art">💰</div>
+          </div>
+          <div class="mini-stats">
+            <div class="stat income">
+              <div class="stat-icon">↓</div>
+              <div><small>Total Pemasukan</small><strong id="incomeTotal">Rp 0</strong></div>
+            </div>
+            <div class="stat expense">
+              <div class="stat-icon">↑</div>
+              <div><small>Total Pengeluaran</small><strong id="expenseTotal">Rp 0</strong></div>
+            </div>
+          </div>
+        </div>
+        <aside class="tip">
+          <div class="bulb">💡</div>
+          <h3>Tips Hari Ini!</h3>
+          <p>Catat setiap pengeluaran, sekecil apa pun itu ya! 😊</p>
+        </aside>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h3><span>📊</span>Ringkasan Pengeluaran</h3>
+            <select id="chartMonth" aria-label="Pilih bulan"></select>
+          </div>
+          <div class="chart-wrap">
+            <div class="donut"><div class="donut-label" id="donutLabel">Rp 0<br><small>Total</small></div></div>
+            <div class="legend" id="legend"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3><span>🎯</span>Target Tabungan</h3>
+            <button class="soft-btn" data-goto="goals">Kelola</button>
+          </div>
+          <div class="goal-card">
+            <div class="goal-art">🏞️</div>
+            <div class="goal-info">
+              <h4 id="goalName">Liburan impian</h4>
+              <p><strong id="goalSaved">Rp 0</strong> / <span id="goalAmount">Rp 0</span></p>
+              <div class="progress"><span id="goalProgress"></span></div>
+              <div class="goal-bottom"><span id="goalPercent">0% terkumpul</span><span>🌱</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel transactions">
+          <div class="panel-head">
+            <h3><span>🧾</span>Transaksi Terbaru</h3>
+            <button class="soft-btn" data-goto="records">Lihat Semua →</button>
+          </div>
+          <div class="transaction-list" id="recentList"></div>
+        </section>
+
+        <section class="quote">
+          <div class="quote-art">🫙</div>
+          <p>Langkah kecil hari ini, adalah perubahan besar untuk nanti ✨</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- HALAMAN CATATAN -->
+    <section class="page" id="records">
+      <h2 class="section-title">Catatan Keuangan 📒</h2>
+      <p class="section-sub">Setiap transaksi adalah bagian dari ceritamu.</p>
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Daftar Transaksi</h3>
+          <button class="primary" id="openAdd">＋ Tambah Catatan</button>
+        </div>
+        <div id="allList"></div>
+      </section>
+    </section>
+
+    <!-- HALAMAN TARGET -->
+    <section class="page" id="goals">
+      <h2 class="section-title">Target Tabungan 🌱</h2>
+      <p class="section-sub">Sedikit demi sedikit, tujuanmu semakin dekat.</p>
+      <section class="panel">
+        <div class="goal-card">
+          <div class="goal-art">🏖️</div>
+          <div class="goal-info">
+            <h4 id="goalNameLarge">Liburan impian</h4>
+            <p><strong id="goalSavedLarge">Rp 0</strong> terkumpul dari <span id="goalAmountLarge">Rp 0</span></p>
+            <div class="progress"><span id="goalProgressLarge"></span></div>
+            <div class="goal-bottom"><span id="goalPercentLarge">0%</span><span>Terus semangat! ✨</span></div>
+          </div>
+        </div>
+        <div style="height:18px"></div>
+        <div class="form-grid">
+          <div class="field"><label>Nama target</label><input id="goalInputName" placeholder="Contoh: Beli laptop"></div>
+          <div class="field"><label>Nominal target (Rp)</label><input id="goalInputAmount" type="number" min="1" placeholder="3000000"></div>
+          <div class="field full"><label>Tabungan terkumpul (Rp)</label><input id="goalInputSaved" type="number" min="0" placeholder="500000"></div>
+        </div>
+        <div class="form-actions">
+          <button class="primary" id="saveGoal">Simpan Target</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- HALAMAN LAPORAN -->
+    <section class="page" id="reports">
+      <h2 class="section-title">Laporan Keuangan 📈</h2>
+      <p class="section-sub">Lihat ke mana uangmu pergi dan bagaimana kamu berkembang.</p>
+      <div class="summary-cards">
+        <div class="summary-box"><small>Seluruh pemasukan</small><strong id="reportIncome">Rp 0</strong></div>
+        <div class="summary-box"><small>Seluruh pengeluaran</small><strong id="reportExpense">Rp 0</strong></div>
+        <div class="summary-box"><small>Sisa saldo</small><strong id="reportBalance">Rp 0</strong></div>
+      </div>
+      <section class="panel">
+        <div class="panel-head"><h3>Catatan kecil untukmu ✨</h3></div>
+        <p id="reportMessage" class="settings-note">Mulai tambahkan transaksi untuk melihat ringkasan keuanganmu.</p>
+      </section>
+    </section>
+
+    <!-- HALAMAN PENGATURAN -->
+    <section class="page" id="settings">
+      <h2 class="section-title">Pengaturan ⚙️</h2>
+      <p class="section-sub">Buat ruang keuangan ini terasa seperti milikmu.</p>
+      <div class="settings-stack">
+        <section class="panel">
+          <div class="panel-head"><h3><span>👤</span>Profil Pengguna</h3></div>
+          <div class="field"><label>Nama panggilan</label><input id="nameInput" placeholder="Namamu"></div>
+          <div class="form-actions"><button class="primary" id="saveName">Simpan Nama</button></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h3><span>🗄️</span>Status Penyimpanan Data (Tanpa Spreadsheet)</h3></div>
+          <div class="status-grid">
+            <div class="status-item">
+              <small>Mode Aktif</small>
+              <strong id="storageModeText">Memeriksa...</strong>
+            </div>
+            <div class="status-item">
+              <small>Terakhir Tersimpan</small>
+              <strong id="lastSavedText">Belum ada perubahan</strong>
+            </div>
+            <div class="status-item">
+              <small>Jumlah Catatan</small>
+              <strong id="recordCountText">0 transaksi</strong>
+            </div>
+          </div>
+          <p class="settings-note">
+            Aplikasi ini otomatis menyimpan data secara berlapis tanpa Google Spreadsheet:
+            <strong>Cloud PostgreSQL (Supabase)</strong> jika dihubungkan, lalu dicadangkan ke <strong>IndexedDB</strong> dan cerminan <strong>localStorage</strong> browser (dilengkapi proteksi anti-<em>SecurityError</em> agar tetap berjalan mulus di dalam iframe Google Sites).
+          </p>
+          <div class="form-actions">
+            <button class="primary" id="exportBtn">⬇ Ekspor Backup (.json)</button>
+            <button class="soft-btn" id="importTriggerBtn">⬆ Impor Backup (.json)</button>
+            <input type="file" id="importFileInput" accept=".json,application/json" style="display:none">
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h3><span>☁️</span>Sinkronisasi Cloud Database (Supabase)</h3></div>
+          <p class="settings-note" style="margin-top:0">
+            Hubungkan proyek gratis Supabase agar catatan tetap tersimpan permanen lintas perangkat (HP &amp; laptop), tidak hilang saat browser dibersihkan, dan aman dari pembatasan iframe Google Sites.
+          </p>
+          <div class="form-grid" style="margin-top:12px">
+            <div class="field full">
+              <label>Supabase Project URL</label>
+              <input id="sbUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co">
+            </div>
+            <div class="field full">
+              <label>Supabase Anon Public Key</label>
+              <input id="sbKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="primary" id="saveSbBtn">Tes &amp; Hubungkan Cloud</button>
+            <button class="soft-btn" id="pushLocalBtn">↑ Kirim Data Lokal ke Cloud</button>
+            <button class="danger-btn" id="disconnectSbBtn" style="display:none">Putuskan Cloud</button>
+          </div>
+
+          <div class="code-hint">
+            <strong>Skrip SQL untuk pertama kali di Supabase (menu <em>SQL Editor</em> → Run):</strong>
+            <code class="sql-block" id="sqlSnippet">CREATE TABLE IF NOT EXISTS public.transactions (
+  id text PRIMARY KEY,
+  title text NOT NULL,
+  type text NOT NULL CHECK (type IN ('income', 'expense')),
+  category text NOT NULL,
+  amount numeric NOT NULL DEFAULT 0,
+  date text NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS public.app_settings (
+  key text PRIMARY KEY,
+  value jsonb NOT NULL
+);
+
+ALTER TABLE public.transactions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.app_settings ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "public_all_transactions" ON public.transactions;
+CREATE POLICY "public_all_transactions" ON public.transactions
+  FOR ALL TO anon USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "public_all_settings" ON public.app_settings;
+CREATE POLICY "public_all_settings" ON public.app_settings
+  FOR ALL TO anon USING (true) WITH CHECK (true);</code>
+            <button class="soft-btn" id="copySqlBtn" type="button">Salin SQL</button>
+            <p class="settings-note" style="font-size:12px;margin-top:8px">
+              Catatan: Agar permanen bahkan saat dibuka di perangkat baru atau iframe Google Sites tanpa login ulang, tempel juga URL &amp; Key langsung pada konstanta <code>SUPABASE_URL</code> dan <code>SUPABASE_KEY</code> di bagian atas tag <code>&lt;script&gt;</code>. Karena policy di atas membuka akses untuk kunci anon publik, gunakan hanya untuk data pribadi pada repositori/URL privat atau aktifkan Supabase Auth jika dipakai banyak orang.
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MODAL TAMBAH / EDIT TRANSAKSI -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <div class="panel-head">
+      <h3 id="modalTitle">Tambah Catatan</h3>
+      <button class="soft-btn" id="closeModal" type="button">✕</button>
+    </div>
+    <form id="txForm">
+      <input type="hidden" id="txId">
+      <div class="form-grid">
+        <div class="field full"><label>Nama transaksi</label><input id="txTitle" required placeholder="Contoh: Makan siang"></div>
+        <div class="field">
+          <label>Jenis transaksi</label>
+          <select id="txType">
+            <option value="expense">Pengeluaran</option>
+            <option value="income">Pemasukan</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Kategori</label>
+          <select id="txCategory">
+            <option>Makan & Minum</option>
+            <option>Belanja</option>
+            <option>Transportasi</option>
+            <option>Pendidikan</option>
+            <option>Hiburan</option>
+            <option>Gaji</option>
+            <option>Hadiah</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="field"><label>Nominal (Rp)</label><input id="txAmount" type="number" min="1" required placeholder="25000"></div>
+        <div class="field"><label>Tanggal</label><input id="txDate" type="date" required></div>
+      </div>
+      <div class="form-actions">
+        <button class="primary" type="submit" id="submitTxBtn">Simpan Catatan</button>
+        <button class="soft-btn" type="button" id="cancelModal">Batal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL KONFIRMASI HAPUS -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal" style="max-width:360px">
+    <h3>Hapus Catatan?</h3>
+    <p class="confirm-text">Catatan keuangan ini akan dihapus permanen dari penyimpanan. Lanjutkan?</p>
+    <div class="form-actions">
+      <button class="primary" id="confirmDeleteBtn" style="background:#d96e67">Ya, Hapus</button>
+      <button class="soft-btn" id="cancelDeleteBtn">Batal</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =========================================================================
+// 1. KONFIGURASI CLOUD DATABASE (OPSIONAL — SUPABASE TANPA SPREADSHEET)
+//    Isi langsung di sini agar permanen di GitHub Pages & Google Sites iframe.
+// =========================================================================
+const DEFAULT_SUPABASE_URL = ''; // Contoh: 'https://xyzcompany.supabase.co'
+const DEFAULT_SUPABASE_KEY = ''; // Contoh: 'eyJhbGciOi...'
+
+const DB_NAME = 'MyFinanceStoryDB';
+const DB_VERSION = 1;
+const MIRROR_KEY = 'myFinanceStoryMirrorV2';
+const LEGACY_KEY = 'myFinanceStoryDataV1';
+const SB_CFG_KEY = 'myFinanceStorySupabaseCfgV1';
+const DEFAULT_GOAL = { name: 'Liburan impian', amount: 3000000, saved: 1500000 };
+
+function getLocalToday() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function generateId() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+// Akses aman terhadap storage agar TIDAK memunculkan SecurityError di iframe
+function getSafeLocalStorage() {
+  try {
+    const ls = window.localStorage;
+    const probe = '__mfs_probe__';
+    ls.setItem(probe, '1');
+    ls.removeItem(probe);
+    return ls;
+  } catch (e) {
+    return null;
+  }
+}
+
+function hasSafeIndexedDB() {
+  try {
+    return typeof window !== 'undefined' && Boolean(window.indexedDB);
+  } catch (e) {
+    return false;
+  }
+}
+
+const safeLS = getSafeLocalStorage();
+
+function loadSupabaseConfig() {
+  if (DEFAULT_SUPABASE_URL.trim() && DEFAULT_SUPABASE_KEY.trim()) {
+    return {
+      url: DEFAULT_SUPABASE_URL.trim().replace(/\/+$/, ''),
+      key: DEFAULT_SUPABASE_KEY.trim(),
+      source: 'code'
+    };
+  }
+  if (safeLS) {
+    try {
+      const raw = safeLS.getItem(SB_CFG_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.url && parsed.key) {
+          return {
+            url: String(parsed.url).trim().replace(/\/+$/, ''),
+            key: String(parsed.key).trim(),
+            source: 'ui'
+          };
+        }
+      }
+    } catch (e) {}
+  }
+  return { url: '', key: '', source: '' };
+}
+
+let sbConfig = loadSupabaseConfig();
+let idbAvailable = false;
+let memoryDirty = false;
+let lastSavedAt = null;
+let activeMode = 'checking'; // 'cloud' | 'cloud-offline' | 'idb+ls' | 'idb' | 'ls' | 'memory'
+let pendingDeleteId = null;
+
+let state = {
+  name: 'Teman',
+  transactions: [],
+  goal: { ...DEFAULT_GOAL }
+};
+
+function sanitizeState(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const txs = Array.isArray(src.transactions) ? src.transactions : [];
+  const goalSrc = src.goal && typeof src.goal === 'object' ? src.goal : {};
+  return {
+    name: String(src.name || 'Teman').trim() || 'Teman',
+    transactions: txs
+      .filter(t => t && typeof t === 'object')
+      .map(t => ({
+        id: String(t.id || generateId()),
+        title: String(t.title || 'Transaksi').trim() || 'Transaksi',
+        type: t.type === 'income' ? 'income' : 'expense',
+        category: String(t.category || 'Lainnya'),
+        amount: Math.max(0, Number(t.amount) || 0),
+        date: /^\d{4}-\d{2}-\d{2}$/.test(String(t.date || '')) ? String(t.date) : getLocalToday()
+      })),
+    goal: {
+      name: String(goalSrc.name || DEFAULT_GOAL.name).trim() || DEFAULT_GOAL.name,
+      amount: Math.max(0, Number(goalSrc.amount) || 0),
+      saved: Math.max(0, Number(goalSrc.saved) || 0)
+    }
+  };
+}
+
+// =========================================================================
+// 2. ENGINE PENYIMPANAN BERLAPIS (SUPABASE → INDEXEDDB → LOCALSTORAGE → RAM)
+// =========================================================================
+const StorageEngine = {
+  dbPromise: null,
+
+  isCloudActive() {
+    return Boolean(sbConfig.url && sbConfig.key);
+  },
+
+  async requestPersistence() {
+    try {
+      if (navigator.storage && typeof navigator.storage.persist === 'function') {
+        await navigator.storage.persist();
+      }
+    } catch (e) {}
+  },
+
+  openIDB() {
+    if (!hasSafeIndexedDB()) return Promise.reject(new Error('IndexedDB diblokir/tidak tersedia'));
+    if (this.dbPromise) return this.dbPromise;
+    this.dbPromise = new Promise((resolve, reject) => {
+      try {
+        const req = window.indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('transactions')) {
+            db.createObjectStore('transactions', { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains('app_settings')) {
+            db.createObjectStore('app_settings', { keyPath: 'key' });
+          }
+        };
+        req.onsuccess = () => {
+          idbAvailable = true;
+          resolve(req.result);
+        };
+        req.onerror = () => {
+          idbAvailable = false;
+          this.dbPromise = null;
+          reject(req.error || new Error('Gagal membuka IndexedDB'));
+        };
+        req.onblocked = () => {
+          idbAvailable = false;
+          this.dbPromise = null;
+          reject(new Error('IndexedDB sedang terkunci'));
+        };
+      } catch (err) {
+        idbAvailable = false;
+        this.dbPromise = null;
+        reject(err);
+      }
+    });
+    return this.dbPromise;
+  },
+
+  async idbGetAll(storeName) {
+    const db = await this.openIDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, 'readonly');
+      const req = tx.objectStore(storeName).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  },
+
+  async idbPut(storeName, item) {
+    const db = await this.openIDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, 'readwrite');
+      tx.objectStore(storeName).put(item);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  },
+
+  async idbDelete(storeName, key) {
+    const db = await this.openIDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, 'readwrite');
+      tx.objectStore(storeName).delete(key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  },
+
+  async idbClear(storeName) {
+    const db = await this.openIDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, 'readwrite');
+      tx.objectStore(storeName).clear();
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  },
+
+  readMirrorFromLS() {
+    if (!safeLS) return null;
+    try {
+      const mirror = safeLS.getItem(MIRROR_KEY);
+      if (mirror) return sanitizeState(JSON.parse(mirror));
+      const legacy = safeLS.getItem(LEGACY_KEY);
+      if (legacy) return sanitizeState(JSON.parse(legacy));
+    } catch (e) {}
+    return null;
+  },
+
+  writeMirrorToLS(data) {
+    if (!safeLS) return false;
+    try {
+      safeLS.setItem(MIRROR_KEY, JSON.stringify({ ...data, _savedAt: new Date().toISOString() }));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  },
+
+  async writeFullLocal(data) {
+    let savedIDB = false;
+    let savedLS = this.writeMirrorToLS(data);
+
+    try {
+      await this.idbClear('transactions');
+      for (const tx of data.transactions) {
+        await this.idbPut('transactions', tx);
+      }
+      await this.idbPut('app_settings', { key: 'userName', value: data.name });
+      await this.idbPut('app_settings', { key: 'goal', value: data.goal });
+      savedIDB = true;
+    } catch (e) {
+      idbAvailable = false;
+    }
+    return { savedIDB, savedLS };
+  },
+
+  async readLocal() {
+    let idbData = null;
+    let idbOk = false;
+    try {
+      const [txRows, cfgRows] = await Promise.all([
+        this.idbGetAll('transactions'),
+        this.idbGetAll('app_settings')
+      ]);
+      idbOk = true;
+      const cfgMap = {};
+      cfgRows.forEach(r => { cfgMap[r.key] = r.value; });
+      if (txRows.length > 0 || cfgRows.length > 0) {
+        idbData = sanitizeState({
+          name: cfgMap.userName || 'Teman',
+          transactions: txRows,
+          goal: cfgMap.goal || { ...DEFAULT_GOAL }
+        });
+      }
+    } catch (e) {
+      idbOk = false;
+    }
+
+    const lsData = this.readMirrorFromLS();
+
+    if (idbData) {
+      if (safeLS && !lsData) this.writeMirrorToLS(idbData);
+      return { data: idbData, mode: safeLS ? 'idb+ls' : 'idb' };
+    }
+    if (lsData) {
+      if (idbOk) {
+        await this.writeFullLocal(lsData);
+        return { data: lsData, mode: 'idb+ls' };
+      }
+      return { data: lsData, mode: 'ls' };
+    }
+
+    if (idbOk && safeLS) return { data: sanitizeState(state), mode: 'idb+ls' };
+    if (idbOk) return { data: sanitizeState(state), mode: 'idb' };
+    if (safeLS) return { data: sanitizeState(state), mode: 'ls' };
+    return { data: sanitizeState(state), mode: 'memory' };
+  },
+
+  async sbFetch(path, options = {}, customCfg = null) {
+    const cfg = customCfg || sbConfig;
+    const res = await fetch(`${cfg.url}/rest/v1/${path}`, {
+      ...options,
+      headers: {
+        'apikey': cfg.key,
+        'Authorization': `Bearer ${cfg.key}`,
+        'Content-Type': 'application/json',
+        ...(options.headers || {})
+      }
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`Supabase (${res.status}): ${errText}`);
+    }
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
+  },
+
+  async loadAll() {
+    await this.requestPersistence();
+    if (this.isCloudActive()) {
+      try {
+        const [txRows, cfgRows] = await Promise.all([
+          this.sbFetch('transactions?select=*&order=date.desc'),
+          this.sbFetch('app_settings?select=*')
+        ]);
+        const cfgMap = {};
+        (cfgRows || []).forEach(r => { cfgMap[r.key] = r.value; });
+        const cloudData = sanitizeState({
+          name: cfgMap.userName || 'Teman',
+          transactions: txRows || [],
+          goal: cfgMap.goal || { ...DEFAULT_GOAL }
+        });
+        await this.writeFullLocal(cloudData);
+        activeMode = 'cloud';
+        memoryDirty = false;
+        return cloudData;
+      } catch (err) {
+        console.warn('Cloud tidak terjangkau, beralih ke penyimpanan lokal:', err);
+        const localRes = await this.readLocal();
+        activeMode = localRes.mode === 'memory' ? 'memory' : 'cloud-offline';
+        return localRes.data;
+      }
+    }
+
+    const localRes = await this.readLocal();
+    activeMode = localRes.mode;
+    return localRes.data;
+  },
+
+  async saveTransaction(tx) {
+    // 1. Update state lokal terlebih dahulu agar selalu tersimpan secara instan
+    const idx = state.transactions.findIndex(x => x.id === tx.id);
+    if (idx >= 0) state.transactions[idx] = tx;
+    else state.transactions.push(tx);
+
+    let localOk = this.writeMirrorToLS(state);
+    try {
+      await this.idbPut('transactions', tx);
+      localOk = true;
+    } catch (e) {}
+
+    // 2. Sinkronisasi ke Cloud Supabase jika aktif
+    if (this.isCloudActive()) {
+      try {
+        await this.sbFetch('transactions?on_conflict=id', {
+          method: 'POST',
+          headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' },
+          body: JSON.stringify(tx)
+        });
+        activeMode = 'cloud';
+        markSaved();
+        return 'cloud';
+      } catch (err) {
+        console.error(err);
+        activeMode = localOk ? 'cloud-offline' : 'memory';
+        memoryDirty = !localOk;
+        markSaved();
+        return localOk ? 'cloud-offline' : 'memory';
+      }
+    }
+
+    if (localOk) {
+      markSaved();
+      return activeMode;
+    }
+    activeMode = 'memory';
+    memoryDirty = true;
+    markSaved();
+    return 'memory';
+  },
+
+  async deleteTransaction(id) {
+    state.transactions = state.transactions.filter(x => x.id !== id);
+    let localOk = this.writeMirrorToLS(state);
+    try {
+      await this.idbDelete('transactions', id);
+      localOk = true;
+    } catch (e) {}
+
+    if (this.isCloudActive()) {
+      try {
+        await this.sbFetch(`transactions?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
+        activeMode = 'cloud';
+        markSaved();
+        return 'cloud';
+      } catch (err) {
+        console.error(err);
+        activeMode = localOk ? 'cloud-offline' : 'memory';
+        memoryDirty = !localOk;
+        markSaved();
+        return localOk ? 'cloud-offline' : 'memory';
+      }
+    }
+
+    if (localOk) {
+      markSaved();
+      return activeMode;
+    }
+    activeMode = 'memory';
+    memoryDirty = true;
+    markSaved();
+    return 'memory';
+  },
+
+  async saveSetting(key, value) {
+    if (key === 'userName') state.name = value;
+    if (key === 'goal') state.goal = value;
+
+    let localOk = this.writeMirrorToLS(state);
+    try {
+      await this.idbPut('app_settings', { key, value });
+      localOk = true;
+    } catch (e) {}
+
+    if (this.isCloudActive()) {
+      try {
+        await this.sbFetch('app_settings?on_conflict=key', {
+          method: 'POST',
+          headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' },
+          body: JSON.stringify({ key, value })
+        });
+        activeMode = 'cloud';
+        markSaved();
+        return 'cloud';
+      } catch (err) {
+        console.error(err);
+        activeMode = localOk ? 'cloud-offline' : 'memory';
+        memoryDirty = !localOk;
+        markSaved();
+        return localOk ? 'cloud-offline' : 'memory';
+      }
+    }
+
+    if (localOk) {
+      markSaved();
+      return activeMode;
+    }
+    activeMode = 'memory';
+    memoryDirty = true;
+    markSaved();
+    return 'memory';
+  },
+
+  async pushAllToCloud(data, customCfg = null) {
+    await this.sbFetch('transactions?id=not.is.null', { method: 'DELETE' }, customCfg);
+    if (data.transactions.length > 0) {
+      await this.sbFetch('transactions?on_conflict=id', {
+        method: 'POST',
+        headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' },
+        body: JSON.stringify(data.transactions)
+      }, customCfg);
+    }
+    await this.sbFetch('app_settings?on_conflict=key', {
+      method: 'POST',
+      headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' },
+      body: JSON.stringify([
+        { key: 'userName', value: data.name },
+        { key: 'goal', value: data.goal }
+      ])
+    }, customCfg);
+  },
+
+  async replaceAllData(incoming) {
+    const clean = sanitizeState(incoming);
+    state = clean;
+    const { savedIDB, savedLS } = await this.writeFullLocal(clean);
+    const localOk = savedIDB || savedLS;
+
+    if (this.isCloudActive()) {
+      await this.pushAllToCloud(clean);
+      activeMode = 'cloud';
+      memoryDirty = false;
+    } else if (savedIDB && savedLS) {
+      activeMode = 'idb+ls';
+      memoryDirty = false;
+    } else if (savedIDB) {
+      activeMode = 'idb';
+      memoryDirty = false;
+    } else if (savedLS) {
+      activeMode = 'ls';
+      memoryDirty = false;
+    } else {
+      activeMode = 'memory';
+      memoryDirty = true;
+    }
+    markSaved();
+    return localOk || activeMode === 'cloud';
+  }
+};
+
+// =========================================================================
+// 3. UTILITAS & RENDER ANTARMUKA
+// =========================================================================
+function money(n) {
+  const num = Number(n) || 0;
+  const formatted = Math.abs(num).toLocaleString('id-ID');
+  return num < 0 ? `-Rp ${formatted}` : `Rp ${formatted}`;
+}
+
+const icons = {
+  'Makan & Minum': '🍽️',
+  'Belanja': '🛒',
+  'Transportasi': '🚗',
+  'Pendidikan': '📚',
+  'Hiburan': '🎟️',
+  'Gaji': '💼',
+  'Hadiah': '🎁',
+  'Lainnya': '⭐'
+};
+
+function markSaved() {
+  lastSavedAt = new Date().toLocaleTimeString('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
+  updateStorageUI();
+}
+
+function updateStorageUI(overrideText = null) {
+  const badge = document.getElementById('dbStatus');
+  const alertBox = document.getElementById('storageAlert');
+  const alertText = document.getElementById('storageAlertText');
+  const modeText = document.getElementById('storageModeText');
+  const lastText = document.getElementById('lastSavedText');
+  const countText = document.getElementById('recordCountText');
+
+  badge.classList.remove('cloud', 'warn');
+
+  if (overrideText) {
+    badge.textContent = overrideText;
+    return;
+  }
+
+  let badgeLabel = '';
+  let detailLabel = '';
+  let showAlert = false;
+
+  switch (activeMode) {
+    case 'cloud':
+      badge.classList.add('cloud');
+      badgeLabel = '☁️ Tersimpan di Cloud (Supabase)';
+      detailLabel = 'Cloud Supabase + Cadangan Lokal';
+      break;
+    case 'cloud-offline':
+      badge.classList.add('warn');
+      badgeLabel = '⚠️ Offline — Tersimpan Lokal';
+      detailLabel = 'Lokal (Menunggu Sinkron Cloud)';
+      showAlert = true;
+      alertText.textContent = '⚠️ Koneksi ke Supabase sedang gagal. Perubahan sementara tersimpan di perangkat ini — klik "Kirim Data Lokal ke Cloud" saat online.';
+      break;
+    case 'idb+ls':
+      badgeLabel = '💾 Tersimpan Lokal (IndexedDB)';
+      detailLabel = 'IndexedDB + Cermin localStorage';
+      break;
+    case 'idb':
+      badgeLabel = '💾 Tersimpan Lokal (IndexedDB)';
+      detailLabel = 'IndexedDB Browser';
+      break;
+    case 'ls':
+      badgeLabel = '💾 Tersimpan Lokal (Storage)';
+      detailLabel = 'localStorage Browser';
+      break;
+    default:
+      badge.classList.add('warn');
+      badgeLabel = '⚠️ Sesi Sementara (Backup!)';
+      detailLabel = 'Memori Sementara (Iframe Terbatas)';
+      showAlert = true;
+      alertText.textContent = '⚠️ Browser memblokir penyimpanan lokal (umum terjadi di embed iframe Google Sites). Hubungkan Supabase Cloud di Pengaturan atau Ekspor Backup (.json) sebelum menutup tab agar data tidak hilang.';
+      break;
+  }
+
+  badge.textContent = badgeLabel;
+  modeText.textContent = detailLabel;
+  lastText.textContent = lastSavedAt ? `Pukul ${lastSavedAt}` : 'Tersinkron saat dimuat';
+  countText.textContent = `${state.transactions.length} transaksi`;
+  alertBox.classList.toggle('show', showAlert);
+
+  // Pengaturan tombol Cloud
+  const hasSb = StorageEngine.isCloudActive();
+  document.getElementById('sbUrlInput').value = sbConfig.url || '';
+  document.getElementById('sbKeyInput').value = sbConfig.key || '';
+  document.getElementById('disconnectSbBtn').style.display = (hasSb && sbConfig.source === 'ui') ? 'inline-block' : 'none';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__mfsToastTimer);
+  window.__mfsToastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === page));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+}
+
+document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click', () => nav(b.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => nav(b.dataset.goto)));
+document.getElementById('alertGoSettings').addEventListener('click', () => nav('settings'));
+
+function formatDate(d) {
+  return new Date(d + 'T00:00:00').toLocaleDateString('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+function txHTML(t) {
+  const safeId = escapeHTML(t.id);
+  return `
+    <div class="transaction">
+      <div class="tx-icon">${icons[t.category] || '✨'}</div>
+      <div class="tx-detail">
+        <strong>${escapeHTML(t.title)}</strong>
+        <small>${escapeHTML(t.category)} · ${formatDate(t.date)}</small>
+      </div>
+      <div class="tx-amount ${t.type === 'income' ? 'positive' : 'negative'}">
+        ${t.type === 'income' ? '+' : '−'} ${money(t.amount)}
+      </div>
+      <button class="soft-btn" type="button" data-action="edit" data-id="${safeId}" aria-label="Edit">✎</button>
+      <button class="soft-btn" type="button" data-action="delete" data-id="${safeId}" aria-label="Hapus">×</button>
+    </div>
+  `;
+}
+
+// Event delegation agar aman dari karakter khusus pada ID
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action][data-id]');
+  if (!btn) return;
+  const { action, id } = btn.dataset;
+  if (action === 'edit') {
+    const t = state.transactions.find(x => x.id === id);
+    if (t) openModal(t);
+  } else if (action === 'delete') {
+    pendingDeleteId = id;
+    document.getElementById('confirmModal').classList.add('show');
+  }
+});
+
+function totals() {
+  let income = 0, expense = 0;
+  state.transactions.forEach(t => {
+    if (t.type === 'income') income += Number(t.amount) || 0;
+    else expense += Number(t.amount) || 0;
+  });
+  return { income, expense, balance: income - expense };
+}
+
+function render() {
+  const { income, expense, balance } = totals();
+  document.getElementById('userName').textContent = state.name || 'Teman';
+  document.getElementById('nameInput').value = state.name || '';
+
+  const balEl = document.getElementById('balance');
+  balEl.textContent = money(balance);
+  balEl.classList.toggle('is-negative', balance < 0);
+
+  document.getElementById('balanceNote').textContent = balance >= 0
+    ? '↗ Keuanganmu sedang kamu bangun, sedikit demi sedikit'
+    : '↘ Pengeluaran melebihi pemasukan, yuk evaluasi kembali';
+  document.getElementById('incomeTotal').textContent = money(income);
+  document.getElementById('expenseTotal').textContent = money(expense);
+
+  const sorted = [...state.transactions].sort((a, b) => {
+    const dateDiff = b.date.localeCompare(a.date);
+    if (dateDiff !== 0) return dateDiff;
+    return b.id.localeCompare(a.id);
+  });
+
+  document.getElementById('recentList').innerHTML = sorted.slice(0, 3).map(txHTML).join('')
+    || '<div class="empty">🌷 Belum ada transaksi. Yuk, mulai catat!</div>';
+  document.getElementById('allList').innerHTML = sorted.map(txHTML).join('')
+    || '<div class="empty">📖 Cerita keuanganmu dimulai dari catatan pertama.</div>';
+
+  const g = state.goal || { ...DEFAULT_GOAL };
+  const pct = g.amount > 0 ? Math.min(100, Math.round((g.saved / g.amount) * 100)) : 0;
+  ['goalName', 'goalNameLarge'].forEach(id => document.getElementById(id).textContent = g.name);
+  ['goalSaved', 'goalSavedLarge'].forEach(id => document.getElementById(id).textContent = money(g.saved));
+  ['goalAmount', 'goalAmountLarge'].forEach(id => document.getElementById(id).textContent = money(g.amount));
+  ['goalProgress', 'goalProgressLarge'].forEach(id => document.getElementById(id).style.width = pct + '%');
+  ['goalPercent', 'goalPercentLarge'].forEach(id => document.getElementById(id).textContent = pct + '% terkumpul');
+  document.getElementById('goalInputName').value = g.name;
+  document.getElementById('goalInputAmount').value = g.amount;
+  document.getElementById('goalInputSaved').value = g.saved;
+
+  document.getElementById('reportIncome').textContent = money(income);
+  document.getElementById('reportExpense').textContent = money(expense);
+  document.getElementById('reportBalance').textContent = money(balance);
+  document.getElementById('reportMessage').textContent = state.transactions.length
+    ? `Kamu sudah mencatat ${state.transactions.length} transaksi. Total pemasukan ${money(income)} dan pengeluaran ${money(expense)}, dengan sisa saldo ${money(balance)}. ${balance >= 0 ? 'Pertahankan kebiasaan mencatat dan sisihkan uang untuk tujuanmu!' : 'Periksa kembali pengeluaran agar keuangan lebih seimbang.'}`
+    : 'Mulai tambahkan transaksi untuk melihat ringkasan keuanganmu.';
+
+  renderChart();
+  updateStorageUI();
+}
+
+function renderChart() {
+  const select = document.getElementById('chartMonth');
+  const months = [...new Set(
+    state.transactions.filter(t => t.type === 'expense').map(t => t.date.slice(0, 7))
+  )].sort().reverse();
+  const thisMonth = getLocalToday().slice(0, 7);
+  const current = select.value || thisMonth;
+
+  const optionMonths = [...new Set([thisMonth, current, ...months])].sort().reverse();
+  select.innerHTML = optionMonths
+    .map(m => `<option value="${m}">${new Date(m + '-01T00:00:00').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })}</option>`)
+    .join('');
+  select.value = optionMonths.includes(current) ? current : optionMonths[0];
+
+  const data = {};
+  state.transactions
+    .filter(t => t.type === 'expense' && t.date.startsWith(select.value))
+    .forEach(t => { data[t.category] = (data[t.category] || 0) + Number(t.amount); });
+
+  const entries = Object.entries(data).sort((a, b) => b[1] - a[1]);
+  const sum = entries.reduce((a, x) => a + x[1], 0);
+  document.getElementById('donutLabel').innerHTML = `${money(sum)}<br><small>Total</small>`;
+
+  const colors = ['#83b58e', '#52745d', '#e9c77e', '#e9a095', '#a9c5a5', '#b6a2d8'];
+  let offset = 0;
+  const parts = [];
+  entries.forEach(([k, v], i) => {
+    const end = offset + (sum ? (v / sum) * 100 : 0);
+    parts.push(`${colors[i % colors.length]} ${offset}% ${end}%`);
+    offset = end;
+  });
+
+  document.querySelector('.donut').style.background = entries.length
+    ? `conic-gradient(${parts.join(',')})`
+    : '#e8edf4';
+
+  document.getElementById('legend').innerHTML = entries.length
+    ? entries.slice(0, 6).map(([k, v], i) => `
+        <div>
+          <span><i class="dot" style="background:${colors[i % colors.length]}"></i>${escapeHTML(k)}</span>
+          <b>${Math.round((v / sum) * 100)}%</b>
+        </div>
+      `).join('')
+    : '<div class="empty">Belum ada data</div>';
+}
+
+document.getElementById('chartMonth').addEventListener('change', renderChart);
+
+// =========================================================================
+// 4. INTERAKSI PENGGUNA & SINKRONISASI DATA
+// =========================================================================
+async function syncFromDatabase(notify = false) {
+  updateStorageUI('⏳ Memuat data...');
+  state = await StorageEngine.loadAll();
+  render();
+  if (notify) {
+    showToast(activeMode === 'cloud'
+      ? 'Data disinkronkan dari Supabase Cloud ✨'
+      : 'Data lokal berhasil dimuat ulang ✨');
+  }
+}
+
+document.getElementById('refreshBtn').onclick = () => syncFromDatabase(true);
+
+function openModal(t) {
+  document.getElementById('modal').classList.add('show');
+  document.getElementById('txForm').reset();
+  document.getElementById('txId').value = t?.id || '';
+  document.getElementById('modalTitle').textContent = t ? 'Edit Catatan' : 'Tambah Catatan';
+  document.getElementById('txTitle').value = t?.title || '';
+  document.getElementById('txType').value = t?.type || 'expense';
+  document.getElementById('txCategory').value = t?.category || 'Makan & Minum';
+  document.getElementById('txAmount').value = t?.amount || '';
+  document.getElementById('txDate').value = t?.date || getLocalToday();
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+document.getElementById('openAdd').onclick = () => openModal();
+document.getElementById('closeModal').onclick = closeModal;
+document.getElementById('cancelModal').onclick = closeModal;
+document.getElementById('modal').addEventListener('click', (e) => {
+  if (e.target.id === 'modal') closeModal();
+});
+
+document.getElementById('txForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submitTxBtn');
+  btn.disabled = true;
+  btn.textContent = 'Menyimpan...';
+
+  const id = document.getElementById('txId').value;
+  const amount = Number(document.getElementById('txAmount').value);
+  if (!Number.isFinite(amount) || amount <= 0) {
+    btn.disabled = false;
+    btn.textContent = 'Simpan Catatan';
+    showToast('Nominal harus lebih dari 0');
+    return;
+  }
+
+  const tx = {
+    id: id || generateId(),
+    title: document.getElementById('txTitle').value.trim(),
+    type: document.getElementById('txType').value,
+    category: document.getElementById('txCategory').value,
+    amount,
+    date: document.getElementById('txDate').value || getLocalToday()
+  };
+
+  const resultMode = await StorageEngine.saveTransaction(tx);
+  render();
+  closeModal();
+  btn.disabled = false;
+  btn.textContent = 'Simpan Catatan';
+
+  if (resultMode === 'cloud') showToast('Tersimpan di Cloud Supabase & cadangan lokal ✨');
+  else if (resultMode === 'cloud-offline') showToast('Offline: tersimpan lokal dulu, sinkronkan nanti');
+  else if (resultMode === 'memory') showToast('Tersimpan sementara (unduh backup JSON!)');
+  else showToast('Catatan berhasil tersimpan permanen di perangkat ✨');
+});
+
+function closeConfirmModal() {
+  pendingDeleteId = null;
+  document.getElementById('confirmModal').classList.remove('show');
+}
+
+document.getElementById('cancelDeleteBtn').onclick = closeConfirmModal;
+document.getElementById('confirmModal').addEventListener('click', (e) => {
+  if (e.target.id === 'confirmModal') closeConfirmModal();
+});
+
+document.getElementById('confirmDeleteBtn').onclick = async () => {
+  if (!pendingDeleteId) return;
+  const targetId = pendingDeleteId;
+  closeConfirmModal();
+  const resultMode = await StorageEngine.deleteTransaction(targetId);
+  render();
+  if (resultMode === 'cloud') showToast('Catatan dihapus dari Cloud & lokal');
+  else if (resultMode === 'cloud-offline') showToast('Catatan dihapus secara lokal (cloud offline)');
+  else showToast('Catatan dihapus');
+};
+
+document.getElementById('saveGoal').onclick = async () => {
+  const name = document.getElementById('goalInputName').value.trim();
+  const amount = Number(document.getElementById('goalInputAmount').value);
+  const saved = Number(document.getElementById('goalInputSaved').value);
+  if (!name || amount <= 0 || saved < 0) {
+    showToast('Periksa kembali data targetmu');
+    return;
+  }
+  await StorageEngine.saveSetting('goal', { name, amount, saved });
+  render();
+  showToast('Target tabungan tersimpan 🌱');
+};
+
+document.getElementById('saveName').onclick = async () => {
+  const n = document.getElementById('nameInput').value.trim();
+  if (!n) {
+    showToast('Nama tidak boleh kosong');
+    return;
+  }
+  await StorageEngine.saveSetting('userName', n);
+  render();
+  showToast('Nama berhasil disimpan!');
+};
+
+// =========================================================================
+// 5. PENGATURAN CLOUD SUPABASE & SALIN SQL
+// =========================================================================
+document.getElementById('saveSbBtn').onclick = async () => {
+  const url = document.getElementById('sbUrlInput').value.trim().replace(/\/+$/, '');
+  const key = document.getElementById('sbKeyInput').value.trim();
+  if (!url || !key) {
+    showToast('Isi URL dan Anon Public Key Supabase terlebih dahulu');
+    return;
+  }
+
+  const btn = document.getElementById('saveSbBtn');
+  btn.disabled = true;
+  btn.textContent = 'Menguji koneksi...';
+  try {
+    const testCfg = { url, key, source: 'ui' };
+    await StorageEngine.sbFetch('transactions?select=id&limit=1', {}, testCfg);
+    await StorageEngine.sbFetch('app_settings?select=key&limit=1', {}, testCfg);
+
+    sbConfig = testCfg;
+    if (safeLS) safeLS.setItem(SB_CFG_KEY, JSON.stringify({ url, key }));
+    activeMode = 'cloud';
+    await syncFromDatabase(false);
+    showToast('Supabase Cloud berhasil terhubung ☁️');
+  } catch (err) {
+    console.error(err);
+    showToast('Gagal terhubung. Pastikan URL, Key, dan SQL tabel sudah benar.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Tes & Hubungkan Cloud';
+  }
+};
+
+document.getElementById('pushLocalBtn').onclick = async () => {
+  if (!StorageEngine.isCloudActive()) {
+    showToast('Hubungkan Supabase Cloud terlebih dahulu');
+    return;
+  }
+  const btn = document.getElementById('pushLocalBtn');
+  btn.disabled = true;
+  btn.textContent = 'Mengirim...';
+  try {
+    await StorageEngine.pushAllToCloud(state);
+    activeMode = 'cloud';
+    memoryDirty = false;
+    markSaved();
+    showToast('Seluruh data lokal berhasil dikirim ke Cloud ☁️');
+  } catch (err) {
+    console.error(err);
+    showToast('Gagal mengirim data ke Cloud');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '↑ Kirim Data Lokal ke Cloud';
+  }
+};
+
+document.getElementById('disconnectSbBtn').onclick = () => {
+  if (safeLS) safeLS.removeItem(SB_CFG_KEY);
+  sbConfig = loadSupabaseConfig();
+  syncFromDatabase(false);
+  showToast('Koneksi Cloud diputuskan. Beralih ke penyimpanan lokal.');
+};
+
+document.getElementById('copySqlBtn').onclick = async () => {
+  const sql = document.getElementById('sqlSnippet').textContent;
+  try {
+    await navigator.clipboard.writeText(sql);
+    showToast('Skrip SQL disalin 📋');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = sql;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Skrip SQL disalin 📋');
+  }
+};
+
+// =========================================================================
+// 6. EKSPOR & IMPOR BACKUP (.JSON)
+// =========================================================================
+function exportBackup() {
+  const payload = {
+    app: 'My Finance Story',
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    data: state
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `my-finance-story-backup-${getLocalToday()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  memoryDirty = false;
+  showToast('File backup JSON berhasil diunduh 📦');
+}
+
+async function importBackup(file) {
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    const incoming = parsed && parsed.data ? parsed.data : parsed;
+    if (!incoming || !Array.isArray(incoming.transactions)) {
+      showToast('Format file backup tidak valid');
+      return;
+    }
+    updateStorageUI('⏳ Memulihkan backup...');
+    await StorageEngine.replaceAllData(incoming);
+    render();
+    showToast('Backup database berhasil dipulihkan ✨');
+  } catch (err) {
+    console.error(err);
+    updateStorageUI();
+    showToast('Gagal memulihkan file backup JSON');
+  }
+}
+
+document.getElementById('exportBtn').onclick = exportBackup;
+document.getElementById('importTriggerBtn').onclick = () => {
+  document.getElementById('importFileInput').click();
+};
+document.getElementById('importFileInput').addEventListener('change', (e) => {
+  importBackup(e.target.files[0]);
+  e.target.value = '';
+});
+
+// Peringatan sebelum menutup tab jika terpaksa berjalan di mode sesi sementara
+window.addEventListener('beforeunload', (e) => {
+  if (memoryDirty && activeMode === 'memory') {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+// Inisialisasi Awal
+render();
+syncFromDatabase(false);
+</script>
+</body>
+</html>
